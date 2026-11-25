@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  BENEFITS,
+  CTA_ANCHOR_ID,
+  FAQ_ITEMS,
+  ORDER_STEPS,
+  TESTIMONIALS,
+  WHATSAPP_NUMBER,
+  WHATSAPP_URL,
+} from '../data/opicapsData';
+import { buildWhatsAppLink, isFaqItemOpen, toggleFaqItem } from './landingLogic';
+
+test('toggleFaqItem opens a closed item and closes an open item', () => {
+  const afterOpen = toggleFaqItem([], 'single-cap');
+  assert.deepEqual(afterOpen, ['single-cap']);
+  assert.equal(isFaqItemOpen(afterOpen, 'single-cap'), true);
+
+  const afterSecondOpen = toggleFaqItem(afterOpen, 'custom-design');
+  assert.deepEqual(afterSecondOpen, ['single-cap', 'custom-design']);
+
+  const afterClose = toggleFaqItem(afterSecondOpen, 'single-cap');
+  assert.deepEqual(afterClose, ['custom-design']);
+  assert.equal(isFaqItemOpen(afterClose, 'single-cap'), false);
+});
+
+test('buildWhatsAppLink matches required WhatsApp target URL', () => {
+  assert.equal(buildWhatsAppLink(WHATSAPP_NUMBER), WHATSAPP_URL);
+  assert.equal(WHATSAPP_URL, 'https://wa.me/6285645745345');
+});
+
+test('OPICAPS content arrays match required counts and anchor ID', () => {
+  assert.equal(BENEFITS.length, 5);
+  assert.equal(ORDER_STEPS.length, 3);
+  assert.equal(TESTIMONIALS.length, 7);
+  assert.equal(FAQ_ITEMS.length, 6);
+  assert.equal(CTA_ANCHOR_ID, 'order-cta');
+});

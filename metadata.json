@@ -1,0 +1,6 @@
+{
+  "name": "OPICAPS",
+  "description": "Custom Cycling Caps, Made Your Way. Single pieces welcome, free design consultation, and no minimum order.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
