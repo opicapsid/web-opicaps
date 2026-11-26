@@ -25,3 +25,21 @@ export function scrollToAnchor(anchorId: string): boolean {
   target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   return true;
 }
+
+export interface MetaPixelWindow {
+  fbq?: (command: string, eventName: string) => void;
+}
+
+export function trackMetaPixelEvent(
+  eventName: string,
+  win: MetaPixelWindow | undefined = typeof window !== 'undefined'
+    ? (window as unknown as MetaPixelWindow)
+    : undefined,
+): boolean {
+  if (!win || typeof win.fbq !== 'function') {
+    return false;
+  }
+  win.fbq('track', eventName);
+  return true;
+}
+

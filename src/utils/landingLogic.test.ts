@@ -9,7 +9,7 @@ import {
   WHATSAPP_NUMBER,
   WHATSAPP_URL,
 } from '../data/opicapsData';
-import { buildWhatsAppLink, isFaqItemOpen, toggleFaqItem } from './landingLogic';
+import { buildWhatsAppLink, isFaqItemOpen, toggleFaqItem, trackMetaPixelEvent } from './landingLogic';
 
 test('toggleFaqItem opens a closed item and closes an open item', () => {
   const afterOpen = toggleFaqItem([], 'single-cap');
@@ -35,4 +35,16 @@ test('OPICAPS content arrays match required counts and anchor ID', () => {
   assert.equal(TESTIMONIALS.length, 7);
   assert.equal(FAQ_ITEMS.length, 6);
   assert.equal(CTA_ANCHOR_ID, 'order-cta');
+});
+
+test('trackMetaPixelEvent invokes fbq track when available and no-ops otherwise', () => {
+  const calls: Array<[string, string]> = [];
+  const sent = trackMetaPixelEvent('Contact', {
+    fbq: (command, eventName) => calls.push([command, eventName]),
+  });
+  assert.equal(sent, true);
+  assert.deepEqual(calls, [['track', 'Contact']]);
+
+  assert.equal(trackMetaPixelEvent('Contact', undefined), false);
+  assert.equal(trackMetaPixelEvent('Contact', {}), false);
 });

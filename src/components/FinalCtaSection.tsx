@@ -1,5 +1,6 @@
 import { MessageCircle } from 'lucide-react';
 import { CTA_ANCHOR_ID, WHATSAPP_URL } from '../data/opicapsData';
+import { trackMetaPixelEvent } from '../utils/landingLogic';
 
 export function FinalCtaSection() {
   return (
@@ -36,6 +37,7 @@ export function FinalCtaSection() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackMetaPixelEvent('Contact')}
               className="cta-whatsapp-btn inline-flex items-center justify-center gap-3 px-10 py-4.5 rounded-2xl text-lg tracking-wide whitespace-nowrap shrink-0 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
             >
               <MessageCircle className="w-5 h-5" aria-hidden="true" />
