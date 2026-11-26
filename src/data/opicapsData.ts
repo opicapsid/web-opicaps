@@ -24,6 +24,13 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface CapExample {
+  id: string;
+  title: string;
+  src: string;
+  alt: string;
+}
+
 export const BRAND_NAME = 'OPICAPS';
 export const CTA_ANCHOR_ID = 'order-cta';
 export const WHATSAPP_NUMBER = '+6285645745345';
@@ -31,6 +38,93 @@ export const WHATSAPP_URL = 'https://wa.me/6285645745345';
 
 export const HERO_IMAGE_SRC = '/src/assets/images/hero_japanese_rider_cream_1795586143077.jpg';
 export const CRAFT_IMAGE_SRC = '/assets/aistudio/A_iklan_custom_plugo_landing_page_gambar_topi_554b4474.jpg';
+
+export const CAP_EXAMPLES: CapExample[] = [
+  {
+    id: 'latar-susu',
+    title: 'Latar Susu',
+    src: '/assets/aistudio/Latar_Susu_1_c6b2a16a.jpg',
+    alt: 'Custom cycling cap with cow-spot print, navy stripes, and Latar Susu branding',
+  },
+  {
+    id: 'arista-food',
+    title: 'Arista Botanical & Bites',
+    src: '/assets/aistudio/ARISTA_2_3e148f9f.jpg',
+    alt: 'Olive green custom cycling cap with illustrated food, coffee, and leaf doodles',
+  },
+  {
+    id: 'vamos-padel',
+    title: 'Vamos Padel',
+    src: '/assets/aistudio/vamos_blue_00012003.jpg',
+    alt: 'Royal blue custom cycling cap with hot pink center stripe and Vamos Padel text',
+  },
+  {
+    id: 'pedal-to-padel',
+    title: 'From Pedal to Padel',
+    src: '/assets/aistudio/from_pedal_to_padel_de5d7440.jpg',
+    alt: 'Black custom cycling cap patterned with padel rackets and neon balls',
+  },
+  {
+    id: 'birong',
+    title: 'Birong Series',
+    src: '/assets/aistudio/birong_55b50c8d.jpg',
+    alt: 'Custom cycling caps in geometric stained-glass and red squiggle patterns for Birong',
+  },
+  {
+    id: 'paint-splash-names',
+    title: 'Splash Name Editions',
+    src: '/assets/aistudio/DSC01434_c664724d.JPG',
+    alt: 'Colorful paint-splash custom cycling caps with individual names printed under each brim',
+  },
+  {
+    id: 'labs-go',
+    title: 'LABS GO',
+    src: '/assets/aistudio/LABS_GO_BARU_3722caf0.jpg',
+    alt: 'Blue, yellow, and dark navy custom cycling cap featuring the LABS GO logo',
+  },
+  {
+    id: 'never-stop',
+    title: 'Never Stop Yellow',
+    src: '/assets/aistudio/Sinergia_6_92ed3d9c.jpg',
+    alt: 'Bright yellow custom cycling caps with Never Stop printed under black brims',
+  },
+  {
+    id: 'bapak-tiga-anak',
+    title: 'Bapak Tiga Anak',
+    src: '/assets/aistudio/bapak_tiga_anak_2_013ffe7e.jpg',
+    alt: 'Custom cycling cap with red, white, and blue racing stripe and Bapak Tiga Anak crest',
+  },
+  {
+    id: 'brotherhood',
+    title: 'Brotherhood Batch',
+    src: '/assets/aistudio/DSC01492_5502fa26.JPG',
+    alt: 'Community batch of orange and blue patterned Brotherhood cycling caps with custom boxes',
+  },
+  {
+    id: 'camo-pink-purple',
+    title: 'Neon Camo',
+    src: '/assets/aistudio/camo_pink_ungu_AFC_2_a851ca45.png',
+    alt: 'Custom cycling cap in vibrant purple, yellow, light blue, and pink camouflage print',
+  },
+  {
+    id: 'johor',
+    title: 'Johor Heritage',
+    src: '/assets/aistudio/johor_9e981c91.jpg',
+    alt: 'Red, white, and blue custom cycling cap with Johor lettering and calligraphy on the brim',
+  },
+  {
+    id: 'custom-names-batch',
+    title: 'Personalized Rider Caps',
+    src: '/assets/aistudio/DSC01292_6c86a2dc.jpg',
+    alt: 'Batch of red, yellow, and blue cycling caps customized with individual rider names',
+  },
+  {
+    id: 'sterling-heights',
+    title: 'Sterling Heights Club',
+    src: '/assets/aistudio/Sterling_Heights_2b31bf9d.jpg',
+    alt: 'Blue and black custom club cycling caps with matching boxes, stickers, and keychains',
+  },
+];
 
 export const BENEFITS: BenefitItem[] = [
   {

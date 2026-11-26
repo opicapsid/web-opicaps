@@ -15,6 +15,9 @@ export function Footer() {
           <a href="#why-us" className="hover:text-[#111111] transition-colors">
             Why Us
           </a>
+          <a href="#examples" className="hover:text-[#111111] transition-colors">
+            Examples
+          </a>
           <a href="#how-to-order" className="hover:text-[#111111] transition-colors">
             How to Order
           </a>

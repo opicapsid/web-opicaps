@@ -43,3 +43,49 @@ export function trackMetaPixelEvent(
   return true;
 }
 
+export function getVisibleCountForWidth(width: number): number {
+  if (width >= 1024) {
+    return 3;
+  }
+  if (width >= 640) {
+    return 2;
+  }
+  return 1;
+}
+
+export function getCarouselMaxIndex(totalItems: number, visibleCount: number): number {
+  return Math.max(0, totalItems - Math.max(1, visibleCount));
+}
+
+export function clampCarouselIndex(
+  currentIndex: number,
+  totalItems: number,
+  visibleCount: number,
+): number {
+  const maxIndex = getCarouselMaxIndex(totalItems, visibleCount);
+  return Math.min(Math.max(0, currentIndex), maxIndex);
+}
+
+export function nextCarouselIndex(
+  currentIndex: number,
+  totalItems: number,
+  visibleCount: number,
+): number {
+  const maxIndex = getCarouselMaxIndex(totalItems, visibleCount);
+  if (maxIndex === 0) {
+    return 0;
+  }
+  return currentIndex >= maxIndex ? 0 : currentIndex + 1;
+}
+
+export function prevCarouselIndex(
+  currentIndex: number,
+  totalItems: number,
+  visibleCount: number,
+): number {
+  const maxIndex = getCarouselMaxIndex(totalItems, visibleCount);
+  if (maxIndex === 0) {
+    return 0;
+  }
+  return currentIndex <= 0 ? maxIndex : currentIndex - 1;
+}

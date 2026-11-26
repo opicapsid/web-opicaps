@@ -20,6 +20,12 @@ export function Navbar() {
             Why Us
           </a>
           <a
+            href="#examples"
+            className="hover:text-[#111111] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Examples
+          </a>
+          <a
             href="#how-to-order"
             className="hover:text-[#111111] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >

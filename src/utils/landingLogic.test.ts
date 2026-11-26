@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   BENEFITS,
+  CAP_EXAMPLES,
   CTA_ANCHOR_ID,
   FAQ_ITEMS,
   ORDER_STEPS,
@@ -9,7 +10,17 @@ import {
   WHATSAPP_NUMBER,
   WHATSAPP_URL,
 } from '../data/opicapsData';
-import { buildWhatsAppLink, isFaqItemOpen, toggleFaqItem, trackMetaPixelEvent } from './landingLogic';
+import {
+  buildWhatsAppLink,
+  clampCarouselIndex,
+  getCarouselMaxIndex,
+  getVisibleCountForWidth,
+  isFaqItemOpen,
+  nextCarouselIndex,
+  prevCarouselIndex,
+  toggleFaqItem,
+  trackMetaPixelEvent,
+} from './landingLogic';
 
 test('toggleFaqItem opens a closed item and closes an open item', () => {
   const afterOpen = toggleFaqItem([], 'single-cap');
@@ -31,6 +42,7 @@ test('buildWhatsAppLink matches required WhatsApp target URL', () => {
 
 test('OPICAPS content arrays match required counts and anchor ID', () => {
   assert.equal(BENEFITS.length, 5);
+  assert.equal(CAP_EXAMPLES.length, 14);
   assert.equal(ORDER_STEPS.length, 3);
   assert.equal(TESTIMONIALS.length, 7);
   assert.equal(FAQ_ITEMS.length, 6);
@@ -47,4 +59,17 @@ test('trackMetaPixelEvent invokes fbq track when available and no-ops otherwise'
 
   assert.equal(trackMetaPixelEvent('Contact', undefined), false);
   assert.equal(trackMetaPixelEvent('Contact', {}), false);
+});
+
+test('carousel index helpers wrap and clamp cleanly across viewport sizes', () => {
+  assert.equal(getVisibleCountForWidth(1440), 3);
+  assert.equal(getVisibleCountForWidth(768), 2);
+  assert.equal(getVisibleCountForWidth(390), 1);
+
+  assert.equal(getCarouselMaxIndex(14, 3), 11);
+  assert.equal(nextCarouselIndex(10, 14, 3), 11);
+  assert.equal(nextCarouselIndex(11, 14, 3), 0);
+  assert.equal(prevCarouselIndex(0, 14, 3), 11);
+  assert.equal(prevCarouselIndex(5, 14, 3), 4);
+  assert.equal(clampCarouselIndex(13, 14, 3), 11);
 });

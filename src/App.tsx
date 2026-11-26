@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { CapExamplesSection } from './components/CapExamplesSection';
 import { FaqSection } from './components/FaqSection';
 import { FinalCtaSection } from './components/FinalCtaSection';
 import { Footer } from './components/Footer';
@@ -19,6 +20,7 @@ export default function App() {
       <main className="flex-1">
         <HeroSection />
         <WhyOrderSection />
+        <CapExamplesSection />
         <HowToOrderSection />
         <TestimonialsSection />
         <FinalCtaSection />
