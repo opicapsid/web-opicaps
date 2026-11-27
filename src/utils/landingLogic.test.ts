@@ -11,12 +11,19 @@ import {
   WHATSAPP_URL,
 } from '../data/opicapsData';
 import {
+  PRICE_IDR,
+  PRICE_USD,
   buildWhatsAppLink,
   clampCarouselIndex,
   getCarouselMaxIndex,
+  getCountryOverrideFromSearch,
+  getPriceForCountry,
   getVisibleCountForWidth,
+  inferCountryFromTimezoneAndLocale,
   isFaqItemOpen,
   nextCarouselIndex,
+  normalizeCountryCode,
+  parseCloudflareTraceCountry,
   prevCarouselIndex,
   toggleFaqItem,
   trackMetaPixelEvent,
@@ -73,3 +80,47 @@ test('carousel index helpers wrap and clamp cleanly across viewport sizes', () =
   assert.equal(prevCarouselIndex(5, 14, 3), 4);
   assert.equal(clampCarouselIndex(13, 14, 3), 11);
 });
+
+test('getPriceForCountry returns IDR for ID/MY/SG and USD for all other countries', () => {
+  for (const code of ['ID', 'MY', 'SG', ' id ', 'my', 'sg']) {
+    const info = getPriceForCountry(code);
+    assert.equal(info.currency, 'IDR');
+    assert.equal(info.label, PRICE_IDR);
+    assert.equal(info.label, 'IDR 150.000,- / cap');
+  }
+
+  for (const code of ['US', 'JP', 'GB', 'AU', 'DE', null, undefined, '', 'XX']) {
+    const info = getPriceForCountry(code);
+    assert.equal(info.currency, 'USD');
+    assert.equal(info.label, PRICE_USD);
+    assert.equal(info.label, 'USD 14,- / cap');
+  }
+});
+
+test('Cloudflare trace, query override, and timezone/locale helpers parse accurately', () => {
+  assert.equal(normalizeCountryCode(' id '), 'ID');
+  assert.equal(normalizeCountryCode('XX'), null);
+  assert.equal(normalizeCountryCode('USA'), null);
+
+  assert.equal(
+    parseCloudflareTraceCountry('fl=123\nh=example.com\nloc=ID\ntls=TLSv1.3\n'),
+    'ID',
+  );
+  assert.equal(parseCloudflareTraceCountry('loc=SG\n'), 'SG');
+  assert.equal(parseCloudflareTraceCountry('loc=XX\n'), null);
+  assert.equal(parseCloudflareTraceCountry('<html>404 Not Found</html>'), null);
+
+  assert.equal(getCountryOverrideFromSearch('?country=my'), 'MY');
+  assert.equal(getCountryOverrideFromSearch('?foo=bar&country=US'), 'US');
+  assert.equal(getCountryOverrideFromSearch(''), null);
+
+  assert.equal(inferCountryFromTimezoneAndLocale('Asia/Jakarta', ['en-US']), 'ID');
+  assert.equal(inferCountryFromTimezoneAndLocale('Asia/Makassar', ['en-US']), 'ID');
+  assert.equal(inferCountryFromTimezoneAndLocale('Asia/Kuala_Lumpur', ['en-US']), 'MY');
+  assert.equal(inferCountryFromTimezoneAndLocale('Asia/Singapore', ['en-US']), 'SG');
+  assert.equal(inferCountryFromTimezoneAndLocale('UTC', ['id-ID']), 'ID');
+  assert.equal(inferCountryFromTimezoneAndLocale('UTC', ['en-SG']), 'SG');
+  assert.equal(inferCountryFromTimezoneAndLocale('UTC', ['ms-MY']), 'MY');
+  assert.equal(inferCountryFromTimezoneAndLocale('America/Los_Angeles', ['en-US']), null);
+});
+

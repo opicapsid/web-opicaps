@@ -1,8 +1,11 @@
 import { MessageCircle } from 'lucide-react';
 import { CTA_ANCHOR_ID, WHATSAPP_URL } from '../data/opicapsData';
+import { useRegionalPrice } from '../hooks/useRegionalPrice';
 import { trackMetaPixelEvent } from '../utils/landingLogic';
 
 export function FinalCtaSection() {
+  const regionalPrice = useRegionalPrice();
+
   return (
     <section
       id={CTA_ANCHOR_ID}
@@ -24,7 +27,7 @@ export function FinalCtaSection() {
 
           <div className="py-6 my-6 border-y border-[#3E2A1E]/12 max-w-xl mx-auto">
             <p className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111111] tracking-tight tabular-nums">
-              IDR 150,000 / cap
+              {regionalPrice.label}
             </p>
           </div>
 

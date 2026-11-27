@@ -1,9 +1,12 @@
 import { ArrowDown } from 'lucide-react';
 import { BRAND_NAME, CTA_ANCHOR_ID, HERO_IMAGE_SRC } from '../data/opicapsData';
+import { useRegionalPrice } from '../hooks/useRegionalPrice';
 import { scrollToAnchor } from '../utils/landingLogic';
 import { ShowcaseImage } from './ShowcaseImage';
 
 export function HeroSection() {
+  const regionalPrice = useRegionalPrice();
+
   return (
     <section id="top" className="py-12 sm:py-16 lg:py-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -33,7 +36,9 @@ export function HeroSection() {
             </div>
 
             <div className="mt-8 pt-6 border-t border-[#3E2A1E]/15 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1.5 text-[13px] sm:text-sm text-[#3E2A1E]">
-              <span className="font-semibold text-[#111111] tabular-nums whitespace-nowrap">IDR 150,000 / cap</span>
+              <span className="font-semibold text-[#111111] tabular-nums whitespace-nowrap">
+                {regionalPrice.label}
+              </span>
               <span aria-hidden="true" className="text-[#3E2A1E]/50">·</span>
               <span className="whitespace-nowrap">Free design help</span>
               <span aria-hidden="true" className="hidden sm:inline text-[#3E2A1E]/50">·</span>
